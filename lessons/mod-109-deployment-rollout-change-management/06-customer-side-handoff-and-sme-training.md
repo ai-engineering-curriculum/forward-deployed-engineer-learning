@@ -6,9 +6,7 @@ Mod-107 answered "is this good enough?" Mod-108 answered "is this safe enough th
 
 The customer-side operator — an operations lead inside the customer organisation, often an SME manager rather than an engineer — must be able to drive it. That means a dashboard they can read without help, a training programme that gets their cohort to competency, playbooks for the failure modes the system actually has, and an escalation ladder that routes a page to the right tier instead of back to the FDE.
 
-This chapter owns the *engineering interfaces* the operator uses. It names the boundary with [`ai-enablement-lead`](https://github.com/ai-governance-curriculum/ai-enablement-lead-learning) (peer, level 35, Governance / Enablement family) — the peer who owns the *organisational* change-management slice: programme design, benefit-realisation reporting against the mod-102 commitments, exec-sponsor cadence, train-the-trainer, resistance management. The admin dashboard, the playbook library, the replay guide — FDE. The programme itself — peer. Chapter 08 writes the full peer boundary; this chapter writes the handoff artefacts.
-
-<!-- needs-research: confirm the current repo URL for ai-enablement-lead-learning in the ai-governance-curriculum org before publishing -->
+This chapter owns the *engineering interfaces* the operator uses. It names the boundary with [`ai-enablement-lead`](https://github.com/ai-workforce-curriculum/ai-enablement-lead-learning) (peer, level 35, Governance / Enablement family) — the peer who owns the *organisational* change-management slice: programme design, benefit-realisation reporting against the mod-102 commitments, exec-sponsor cadence, train-the-trainer, resistance management. The admin dashboard, the playbook library, the replay guide — FDE. The programme itself — peer. Chapter 08 writes the full peer boundary; this chapter writes the handoff artefacts.
 
 ## The admin dashboard
 
@@ -83,7 +81,7 @@ Training is a layered curriculum, not a single session. Four layers, each with a
 
 - How CAB approval flows from a proposed flag flip to a logged change.
 - How to respond to an internal audit question with the replay panel and the flag-flip feed as primary evidence.
-- How to pull replay evidence for a regulator question — SOC 2 CC6 logical-access review, HIPAA 164.312(b) audit controls, DORA ICT audit rights, EU AI Act Article 72 post-market monitoring. <!-- needs-research: confirm the SOC 2 Trust Services Criteria control CC6 reference remains current under the 2022 revision -->
+- How to pull replay evidence for a regulator question — [SOC 2 CC6 "Logical and Physical Access Controls"](https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services) (unchanged label through the 2017 Trust Services Criteria and the 2022 revision), HIPAA 164.312(b) audit controls, DORA ICT audit rights, EU AI Act Article 72 post-market monitoring.
 - How the kill-switch audit log from Chapter 03 satisfies each of those audit controls.
 
 The FDE *supports* this curriculum — authors the deck for Layer 1, writes the exercises for Layer 2, builds the sandbox for Layer 3, co-drafts the governance one-pager for Layer 4. The [`ai-enablement-lead`](https://github.com/ai-governance-curriculum/ai-enablement-lead-learning) peer *leads* the programme — delivery cadence, cohort composition, train-the-trainer, certification, refreshers after every bundle version bump.

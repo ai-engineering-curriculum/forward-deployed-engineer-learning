@@ -29,47 +29,47 @@ Covered with the properties the FDE will be asked about: hosting model, licence,
 ### Langfuse
 
 - **Website.** [langfuse.com](https://langfuse.com/).
-- **Licence.** Open source (MIT for the core, with an Enterprise Edition available under a commercial licence). <!-- needs-research: confirm current licence split between OSS / EE at publication time -->
-- **Hosting models.** Fully self-hostable via Docker Compose or Helm chart; managed cloud offering (EU and US regions) available. <!-- needs-research: confirm Langfuse Cloud region availability and the specifics of EU-region data handling -->
+- **Licence.** MIT for the core product; a small set of governance features (project-level RBAC, audit logs, data retention policies, SCIM, server-side masking, UI customisation, instance / organisation management APIs, protected prompt labels) carry a separate commercial Enterprise licence, per the [Langfuse licensing page](https://langfuse.com/handbook/chapters/open-source). ClickHouse acquired Langfuse in January 2026; the OSS licence and self-host path were kept.
+- **Hosting models.** Fully self-hostable via Docker Compose or Helm chart; managed cloud offering with distinct regions including EU (Ireland / AWS `eu-west-1`), US, Japan, and a dedicated HIPAA region (Oregon). Per the [Langfuse data-regions page](https://langfuse.com/security/data-regions), regions are legally and operationally isolated — EU-region trace data does not cross-replicate outside the EU.
 - **OTel integration.** Accepts OTLP natively; can act as a backend for GenAI OTel traces.
 - **Notable.** First-class prompt-template versioning as a managed object; dataset-and-experiment UI; feedback-score API; integrations with the major Python / TypeScript LLM clients and frameworks.
-- **Compliance.** The managed cloud is SOC 2 reported; the self-hosted mode puts compliance posture entirely in the customer's hands (which is exactly the point for the HIPAA / FedRAMP / DORA archetypes). <!-- needs-research: confirm current Langfuse Cloud SOC 2 / HIPAA / BAA posture -->
+- **Compliance.** The managed cloud publishes SOC 2 Type II and ISO 27001 posture; a HIPAA BAA is available to Pro and Enterprise customers in the dedicated HIPAA region. Self-hosted mode puts compliance posture entirely in the customer's hands (which is exactly the point for the HIPAA / FedRAMP / DORA archetypes).
 
 ### LangSmith
 
 - **Website.** [smith.langchain.com](https://smith.langchain.com/).
 - **Licence.** Proprietary; part of the LangChain commercial offering.
-- **Hosting models.** Managed cloud; self-hosted enterprise deployment ("LangSmith Self-Hosted" via Docker / Kubernetes) available under an enterprise contract. <!-- needs-research: confirm current self-hosted deployment support and the regions / clouds covered -->
+- **Hosting models.** Managed cloud in multiple regions (GCP `us-central1`, GCP `europe-west4`, GCP APAC `australia-southeast1`, AWS `us-east-2`, Azure `centralus`); self-hosted and Bring-Your-Own-Cloud deployments on AWS / GCP / Azure available under the Enterprise plan, provisioned via LangChain's Terraform modules per the [LangSmith self-hosting docs](https://docs.langchain.com/langsmith/deploy-self-hosted-full-platform).
 - **OTel integration.** OTLP support; also native LangChain-tracing SDK.
 - **Notable.** Tight coupling to LangChain / LangGraph; evaluation + dataset management surface; prompt versioning via LangChain Hub integration.
-- **Compliance.** Commercial offering publishes SOC 2 posture; HIPAA via enterprise agreement; EU hosting addressed through the enterprise plan. <!-- needs-research: confirm current LangSmith compliance posture (SOC 2, HIPAA BAA, EU residency, FedRAMP status) -->
+- **Compliance.** Commercial offering publishes SOC 2 Type II and ISO 27001; HIPAA BAA available on the Enterprise plan; EU residency addressed through the GCP `europe-west4` cloud region or through BYOC in an EU region. No FedRAMP authorisation at the time of writing — FedRAMP pilots use the self-hosted deployment inside the agency's already-authorised boundary.
 
 ### Arize Phoenix
 
 - **Website.** [phoenix.arize.com](https://phoenix.arize.com/).
-- **Licence.** Open source (Elastic License 2.0 for Phoenix OSS). <!-- needs-research: confirm current licence -->
-- **Hosting models.** Fully self-hostable (Docker, Helm, pip-installable local mode); managed cloud via Arize AX platform for broader use. <!-- needs-research: confirm Phoenix managed-hosting situation at publication time -->
+- **Licence.** Source-available under the [Elastic License 2.0](https://arize.com/docs/phoenix/self-hosting/license); self-hosting on the customer's own infrastructure is permitted, but ELv2 forbids offering Phoenix as a hosted service to third parties (so "open source" is used loosely here — ELv2 is not OSI-approved).
+- **Hosting models.** Fully self-hostable (Docker, Helm, pip-installable local mode); a limited free Phoenix Cloud is offered alongside **Arize AX**, the paid managed commercial platform built on the same foundation.
 - **OTel integration.** First-class — Phoenix was designed around OpenTelemetry's trace model; `openinference` instrumentation libraries (an Arize-led, OpenTelemetry-compatible instrumentation set) export directly.
 - **Notable.** Strong for retrieval analysis (embeddings drift, clustering, troubleshooting RAG specifically); Phoenix OSS is the lightest-weight option to spin up inside an air-gapped enclave.
-- **Compliance.** Arize commercial product publishes SOC 2; HIPAA via Arize AX enterprise agreement; FedRAMP-relevant deployments typically done via the self-hosted OSS variant inside the agency's enclave. <!-- needs-research: confirm Arize AX FedRAMP status and Arize's HIPAA posture -->
+- **Compliance.** Arize AX publishes SOC 2 Type II and ISO 27001, and markets HIPAA compliance (though the public trust pages are quiet on BAA availability — treat BAA as an Enterprise-contract item). No FedRAMP authorisation; FedRAMP-relevant deployments are done via the self-hosted source-available variant inside the agency's already-authorised enclave.
 
 ### Weights & Biases Weave
 
 - **Website.** [wandb.ai/site/weave](https://wandb.ai/site/weave).
 - **Licence.** Proprietary (W&B commercial); the parent W&B platform has an OSS client SDK but the hosted trace store is commercial.
-- **Hosting models.** Managed cloud; dedicated cloud (single-tenant managed); customer-managed (on-prem / self-hosted) available under the W&B Enterprise agreement. <!-- needs-research: confirm Weave on-prem deployment options and current supported clouds -->
-- **OTel integration.** OTLP support; native W&B tracing SDK. <!-- needs-research: confirm current OTLP ingestion support in Weave -->
+- **Hosting models.** Multi-tenant managed cloud; **Dedicated Cloud** (single-tenant managed) generally available on AWS, GCP, and Azure in multiple regions; **customer-managed / self-managed** Weave on the customer's own Kubernetes (per the [Weave self-managed guide](https://docs.wandb.ai/weave/guides/platform/weave-self-managed), backed by an Altinity-operated ClickHouse and S3-compatible object storage) under the W&B Enterprise agreement.
+- **OTel integration.** Weave exposes an [OTLP traces endpoint](https://docs.wandb.ai/weave/guides/tracking/otel) (`/otel/v1/traces`, protobuf) in addition to the native W&B tracing SDK — traces only; OTLP metrics are not accepted.
 - **Notable.** Deep integration with the W&B experiment-tracking platform (datasets, models, runs) that ML / data-science teams already use; useful when the customer's own data-science team is a stakeholder.
-- **Compliance.** W&B's dedicated cloud offers SOC 2 and HIPAA postures; FedRAMP posture via the customer-managed self-hosted deployment. <!-- needs-research: confirm W&B's current HIPAA BAA / FedRAMP / IL5 posture -->
+- **Compliance.** W&B publishes SOC 2 Type II, ISO 27001 / 27017 / 27018, GDPR, and HIPAA postures; the Dedicated Cloud is the usual target for HIPAA BAA conversations. W&B does not hold an independent FedRAMP authorisation, so FedRAMP-relevant deployments rely on the self-managed install running inside the agency's already-authorised boundary. (CoreWeave acquired W&B in 2025; trust posture now lives under CoreWeave's trust centre.)
 
 ### Braintrust
 
 - **Website.** [braintrust.dev](https://www.braintrust.dev/).
-- **Licence.** Proprietary SaaS; self-hosted deployment available to enterprise customers. <!-- needs-research: confirm Braintrust self-hosted enterprise deployment specifics at publication time -->
+- **Licence.** Proprietary SaaS. A customer-run data plane is available to Enterprise customers via a **Bring-Your-Own-Cloud (BYOC)** deployment — currently in private preview on AWS as of late 2026; Braintrust still operates the control plane (UI, auth, metadata) while the data plane (API, Postgres, Redis, object storage, Brainstore query engine) runs in the customer's cloud account. Full air-gapped self-hosting is not currently offered to new customers.
 - **Hosting models.** Primarily SaaS; enterprise self-hosted available.
-- **OTel integration.** OTLP support; proprietary SDK for richer features. <!-- needs-research: confirm OTLP support -->
+- **OTel integration.** OTLP traces and logs accepted at `https://api.braintrust.dev/otel` (per Braintrust's [OpenTelemetry guide](https://www.braintrust.dev/articles/opentelemetry-llm-tracing-guide)); proprietary SDK for the richer evaluation / playground features.
 - **Notable.** Strong evaluation framework; prompt-and-playground tooling; opinionated workflow for iterating prompts against datasets.
-- **Compliance.** SOC 2 published on the trust centre; HIPAA / EU posture via enterprise agreement. <!-- needs-research: confirm Braintrust's current compliance posture -->
+- **Compliance.** SOC 2 Type II published on the trust centre; HIPAA BAA available on the Enterprise plan; EU residency and other regulatory-specific controls negotiated through the Enterprise contract. No FedRAMP authorisation.
 
 ## The decision matrix
 
@@ -100,7 +100,7 @@ An illustrative per-archetype scoring (shape; the actual table is re-run with cu
 
 The scores above are illustrative. The FDE re-runs the matrix each pilot because vendor postures change. Any score written at pilot-week-two should be re-verified at month six.
 
-<!-- needs-research: all five platform entries require per-pilot verification against the vendor's current trust centre at the time of selection -->
+Every number and certification claim in the five platform entries above is time-stamped: re-verify each against the vendor's current trust centre before you put the platform in a pilot's handoff SLA.
 
 ## Deploying self-hosted Langfuse — the common case
 
@@ -112,7 +112,7 @@ The exercise walks through Langfuse specifically because it is the most common o
 - **Postgres.** Metadata, project / organisation / user records, structured scores. CMK-encrypted. HA via RDS Multi-AZ, Azure Flexible Server HA, or on-prem HA Postgres.
 - **ClickHouse.** Traces, observations, scores at scale. CMK-encrypted. HA via managed service (ClickHouse Cloud is a SaaS, so for self-host the customer runs their own cluster) or self-managed.
 - **Object storage.** S3 / Azure Blob / MinIO for large payloads and media. CMK-encrypted.
-- **Redis / Valkey.** Queue / cache. <!-- needs-research: confirm Langfuse v3 architecture includes all these components as of publication -->
+- **Redis / Valkey.** Queue (BullMQ) and cache (API keys, prompts). All five components — Postgres, ClickHouse, S3-compatible object storage, Redis/Valkey, and the web / worker containers — are what Langfuse v3 depends on per the [Langfuse v3 infrastructure write-up](https://langfuse.com/blog/2024-12-langfuse-v3-infrastructure-evolution).
 
 ### Deployment under Archetype A — HIPAA VPC install
 
@@ -244,7 +244,7 @@ networks:
     internal: true
 ```
 
-<!-- needs-research: confirm Phoenix environment variable names and image path format in the current release; these have changed between versions -->
+The YAML above is illustrative only — Phoenix's environment-variable surface has changed between releases (for example, OAuth2 / OIDC settings are configured per-provider with variables of the form `PHOENIX_OAUTH2_{PROVIDER}_CLIENT_ID` / `_CLIENT_SECRET` / `_OIDC_CONFIG_URL` in current releases). Treat Phoenix's [self-hosting configuration docs](https://arize.com/docs/phoenix/self-hosting/configuration) as the ground truth and pin the image tag (`arizephoenix/phoenix:<version>`) for the enclave mirror.
 
 ### Deployment under Archetype C — Azure dedicated-SaaS
 
@@ -255,7 +255,7 @@ Langfuse self-hosted in the bank's Azure tenancy under the EU Data Boundary. Key
 - Private endpoints only; no public IP on any component.
 - Entra ID OIDC with conditional access requiring compliant devices and MFA.
 - Sentinel receives a diagnostic-settings pipe for the Langfuse application logs (not the trace payload — that stays in the Langfuse ClickHouse store).
-- Retention seven years per the bank's regulated-financials policy. <!-- needs-research: confirm DORA + bank-sector retention requirements for this specific jurisdiction -->
+- Retention is set to the bank's regulated-financials retention floor — in practice a multi-year period derived from the bank's own records policy on top of DORA's requirement to retain ICT-incident records and supporting evidence long enough for the regulatory review cycles (commonly five years or more); the exact figure is confirmed with the bank's compliance function per pilot.
 
 ## When the managed cloud is the right answer
 
@@ -307,7 +307,7 @@ Every platform in the five supports this flow; the API shapes differ. The FDE wi
 
 **Archetype A — US healthcare payer.** Langfuse self-hosted in the pilot's EKS cluster, AWS KMS on Postgres / ClickHouse / S3, Okta OIDC + SCIM, six-year retention on traces and scores, OTel Collector from Chapter 02 exports via OTLP, admin access to full content gated by break-glass + four-eyes. Daily dashboards opened by the member-service operations lead and a rotating analyst.
 
-**Archetype B — US federal agency.** Phoenix OSS self-hosted on the agency's enclave Kubernetes, no outbound egress, agency IdP OIDC, retention per NARA + agency records policy, OTel Collector exports via OTLP over the enclave network. Phoenix is sized minimally — the pilot's volume is low; the primary user is the analyst-training team. <!-- needs-research: confirm Phoenix sizing guidance for a 1-10 QPS pilot -->
+**Archetype B — US federal agency.** Phoenix OSS self-hosted on the agency's enclave Kubernetes, no outbound egress, agency IdP OIDC, retention per NARA + agency records policy, OTel Collector exports via OTLP over the enclave network. Phoenix is sized minimally — the pilot's volume is low; the primary user is the analyst-training team. For a low-QPS pilot, Arize's own [sizing guidance](https://community.arize.com/x/phoenix-support/zi53w12dxv0m/guidance-on-sizing-and-scaling-phoenix-deployment) starts at a 2 vCPU / 3 GB RAM Phoenix pod on a managed Postgres backend, scaled horizontally (Phoenix is stateless) once trace volume or concurrent users grow.
 
 **Archetype C — EU retail bank.** Langfuse self-hosted in the bank's Azure tenancy under the EU Data Boundary, Azure Key Vault CMK on every store, Entra ID OIDC with conditional access, seven-year retention, OTel Collector exports via OTLP. Sentinel receives application-log diagnostic stream; the Langfuse content view is for the bank's model-risk and support-operations teams.
 

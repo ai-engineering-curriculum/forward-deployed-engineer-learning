@@ -279,13 +279,13 @@ The YAML lives in the artefact-bundle manifest (per [mod-109 Chapter 05](../mod-
 
 ## SRE SLI / SLO specification standard
 
-The emerging cross-vendor SLO specification worth knowing: [OpenSLO](https://github.com/OpenSLO/OpenSLO). A YAML schema for SLO documents that tools (Nobl9, Sloth, Pyrra) can read directly. For an FDE handing an SLO document to a customer who runs their own SRE platform, OpenSLO is the format that lets the customer's tooling consume the SLOs without re-authoring them. <!-- needs-research: confirm OpenSLO current spec version and major tool support at publication -->
+The emerging cross-vendor SLO specification worth knowing: [OpenSLO](https://github.com/OpenSLO/OpenSLO). A YAML schema for SLO documents, with `v1` as the current stable version and a `v2alpha` prototype of the next version under active work, consumable by tooling such as Nobl9, Sloth, and Pyrra. For an FDE handing an SLO document to a customer who runs their own SRE platform, OpenSLO is the format that lets the customer's tooling consume the SLOs without re-authoring them.
 
 ## Running the three archetypes
 
 **Archetype A — US healthcare payer.** Four SLO families; six core SLOs in the handoff SLA; error-budget policy co-signed by the member-services operations lead and the FDE; monthly SLO review; quarterly target recalibration. Burn-rate alerting integrated with the customer's Datadog monitor fleet; fast-burn pages via PagerDuty to the customer's Tier 1 operations rotation.
 
-**Archetype B — US federal agency.** Four SLO families; smaller SLO set (quality and safety most prominent; cost is nearly fixed on dedicated GPUs); error-budget policy aligned with the ATO continuous-monitoring cadence; quarterly review aligned with POA&M updates. Burn-rate alerting integrated with the agency's Splunk ITSI or equivalent; pages via the agency's on-call tool. <!-- needs-research: confirm whether Splunk ITSI or an alternative is standard for federal agency on-call integration -->
+**Archetype B — US federal agency.** Four SLO families; smaller SLO set (quality and safety most prominent; cost is nearly fixed on dedicated GPUs); error-budget policy aligned with the ATO continuous-monitoring cadence; quarterly review aligned with POA&M updates. Burn-rate alerting integrated with whatever IT-service-management product the agency already runs (Splunk ITSI is one common example, with a documented PagerDuty integration; other agencies use ServiceNow, BMC Helix, or an agency-internal equivalent); pages via the agency's own on-call tool rather than a vendor-chosen one.
 
 **Archetype C — EU retail bank.** Four SLO families; six core SLOs; error-budget policy co-signed by the bank's operations lead, model-risk lead, and the FDE; weekly SLO review; quarterly target recalibration aligned with the EU AI Act Article 72 post-market-monitoring record. Burn-rate alerting via Azure Monitor + Sentinel; pages via the bank's operations centre. SR 11-7-equivalent model-risk function reviews every SLO target change.
 

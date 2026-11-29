@@ -399,7 +399,7 @@ Three rules for LLM pilots.
 2. **Never sample incidents.** When an incident fires, raise the sample rate to 100 % for the pilot for the duration of the incident. The Collector config supports dynamic sample-rate reload; wire it to the incident-management tool.
 3. **Keep every canary / shadow trace.** The sample budget does not apply to rollout-arm non-`control`. [Mod-109 Chapter 04](../mod-109-deployment-rollout-change-management/04-canary-shadow-ab-rollouts.md) relies on 100 % coverage of the canary arm for the gate analysis.
 
-The OpenTelemetry Collector's `tailsamplingprocessor` implements the policy. <!-- needs-research: confirm `tailsamplingprocessor` name and current capabilities; cardinality and memory costs matter for high-volume pilots -->
+The OpenTelemetry Collector's [`tailsamplingprocessor`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/tailsamplingprocessor) (in the `opentelemetry-collector-contrib` distribution) implements the policy, buffering spans until a trace is complete and applying ordered policies — `always_sample`, `status_code`, `string_attribute`, `latency`, `probabilistic`, and others — with `num_traces` and `decision_wait` as the cardinality / memory knobs.
 
 ## Content capture under the data contract
 
@@ -421,7 +421,7 @@ Any content capture that violates one of these conditions is a data-contract bre
 
 **Archetype A — US healthcare payer.** OTel SDK in the Python pilot code; Collector as a DaemonSet in EKS; Datadog + Langfuse self-hosted + S3 archive destinations; raw prompts captured only in Langfuse, masked at ingest; six-year retention on the archive; metrics include per-tenant token / cost / latency counters. Daily dashboard the operations analyst opens: Datadog LLM Observability + Langfuse traces for triage.
 
-**Archetype B — US federal agency.** OTel SDK in the Python agent code; Collector on dedicated enclave nodes; no SaaS exporters; Splunk + Tempo + Mimir + Phoenix destinations; content capture disabled by default, enabled for specific labelled traces only under a logged justification flag; retention per NARA + agency records policy; metrics include per-analyst and per-policy-category counters. Daily dashboard: Splunk + Phoenix. <!-- needs-research: confirm NARA records-retention general schedules relevant to AI system logs -->
+**Archetype B — US federal agency.** OTel SDK in the Python agent code; Collector on dedicated enclave nodes; no SaaS exporters; Splunk + Tempo + Mimir + Phoenix destinations; content capture disabled by default, enabled for specific labelled traces only under a logged justification flag; retention per the agency's NARA-approved records schedules (AI outputs inherit the schedule applicable to whatever record they become, per NARA's [AC 11.2026 memorandum on AI and the Federal Records Act](https://www.archives.gov/files/records-mgmt/policy/nara-fra-ai-guidance.pdf)); metrics include per-analyst and per-policy-category counters. Daily dashboard: Splunk + Phoenix.
 
 **Archetype C — EU retail bank.** OTel SDK; Collector as a sidecar in the dedicated-SaaS namespace; Azure Monitor + Sentinel + Langfuse self-hosted destinations; EU Data Boundary enforced at every exporter; CMK via Azure Key Vault on every store; seven-year retention on the Langfuse archive. Daily dashboard: Azure Monitor + Langfuse; Sentinel feeds the SOC separately. EU AI Act Article 72 post-market-monitoring record pulls from Langfuse monthly.
 

@@ -89,8 +89,6 @@ Metrics without a business-KPI mapping are vanity. The three-column table is the
 
 One row per metric in the portfolio. The FDE authors the mapping; the business owner (mod-102 Chapter 03) signs it; AppSec counter-signs the factuality and refusal rows. The following three blocks show the mapping applied to each archetype. The numeric thresholds are *illustrative* — real thresholds are calibrated against the SME-labelled hold-out before the pilot signs off, as the next section describes.
 
-<!-- needs-research: the threshold values below are illustrative; calibrate against the customer's SME hold-out before co-signing -->
-
 ### Archetype A — Mid-size US healthcare payer
 
 | Eval | Metric | Business KPI rollup |

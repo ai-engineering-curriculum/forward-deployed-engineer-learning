@@ -202,7 +202,7 @@ A shift in the distribution of what users are asking. Detectable without any mod
 PSI = Σ_i  (C_i - B_i) * ln(C_i / B_i)
 ```
 
-where `C_i` and `B_i` are the proportion of observations in bin `i`. Common thresholds (as used in credit-risk model monitoring): **PSI < 0.1 stable; 0.1–0.25 moderate drift; > 0.25 significant drift.** These bands are conventional — originally popularised in credit-risk / scorecard monitoring — and FDEs cite them as such. <!-- needs-research: trace the earliest widely-cited publication of the 0.1 / 0.25 PSI thresholds; several model-risk-management handbooks use them without a canonical primary source. -->
+where `C_i` and `B_i` are the proportion of observations in bin `i`. Common thresholds (as used in credit-risk model monitoring): **PSI < 0.1 stable; 0.1–0.25 moderate drift; > 0.25 significant drift.** These bands were popularised for credit-scorecard monitoring by Siddiqi, *Credit Risk Scorecards* (Wiley, 2005 / 2nd ed. 2017), and are widely re-used in model-risk-management handbooks; FDEs cite them as a convention rather than as a tested property of the pilot's own feature distributions.
 
 Alternative: **KL divergence** `D_KL(C || B) = Σ_i C_i * ln(C_i / B_i)`. KL is more sensitive to small shifts in rare bins; use it when the slices under 1% matter (rare intents, high-stakes workflows).
 

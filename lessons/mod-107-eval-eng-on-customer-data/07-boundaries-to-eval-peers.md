@@ -137,14 +137,11 @@ In short: *everything that turns per-pilot eval evidence into a regulator-grade,
 
 Four concrete cases.
 
-**Case 1: high-risk regime under EU AI Act Article 6 / Annex III.** The workflow is classified high-risk; a full model card plus human-oversight evidence packet is mandatory. The FDE escalates once the classification is confirmed.
-<!-- needs-research: exact quote wording from EU AI Act Article 6 and Annex III -->
+**Case 1: high-risk regime under EU AI Act Article 6 / Annex III.** The workflow is classified high-risk under Article 6(2) because it falls into one of the Annex III areas (biometrics; critical infrastructure; education; employment; access to essential services; law enforcement; migration; administration of justice and democratic processes); a full model card plus human-oversight evidence packet is mandatory. The FDE escalates once the classification is confirmed.
 
-**Case 2: SR 11-7 model-risk management packet for Archetype C (bank).** The workflow qualifies as a "model" under the guidance; the Chief Risk Officer requires an SR 11-7-aligned validation.
-<!-- needs-research: exact quote wording from SR 11-7 three-pillar text -->
+**Case 2: SR 11-7 model-risk management packet for Archetype C (bank).** The workflow qualifies as a "model" under the guidance; the Chief Risk Officer requires an SR 11-7-aligned validation covering the three elements the guidance calls out — robust model development/implementation/use, independent validation (conceptual soundness, ongoing monitoring, outcomes analysis), and governance (policies, inventory, roles, reporting).
 
-**Case 3: FedRAMP authorization package for Archetype B (federal agency).** The eval evidence is one component of the ATO package; the peer owns the formal composition.
-<!-- needs-research: exact body-of-evidence wording from FedRAMP ATO guidance -->
+**Case 3: FedRAMP authorization package for Archetype B (federal agency).** The eval evidence is one component of the ATO package — which the FedRAMP CSP Authorization Playbook structures as the System Security Plan (SSP) and appendices, the Security Assessment Plan (SAP) and Report (SAR), the Plan of Action and Milestones (POA&M), and the agency authorization letter; the peer owns how the eval artefacts attach to that body of evidence.
 
 **Case 4: external audit firm review scheduled.** A Big-4 or specialist auditor wants to verify the eval evidence; the peer owns the interface and the walk-through.
 
@@ -174,8 +171,7 @@ Four concrete cases.
 - External auditor finds an evidence gap in the eval packet -> peer.
 - Customer's internal AI risk committee raises a cross-pilot concern -> peer.
 - Customer's business owner needs the per-pilot decision document updated -> FDE.
-- Drift incident requires a regulator-notification decision (EU AI Act Article 72) -> peer (escalated from FDE's initial triage).
-<!-- needs-research: exact notification-threshold wording from EU AI Act Article 72 -->
+- Drift incident requires a regulator-notification decision (EU AI Act Article 73 serious-incident reporting, triggered by the Article 72 post-market monitoring system — notification windows run 2 / 10 / 15 days depending on severity) -> peer (escalated from FDE's initial triage).
 
 ### What the FDE must know — the surface
 

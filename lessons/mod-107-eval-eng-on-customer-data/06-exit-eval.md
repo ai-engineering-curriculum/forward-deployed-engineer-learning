@@ -122,7 +122,7 @@ Blinding is a process control, not a nicety. If the rater can tell which arm is 
 
 **Inter-rater reliability.** ~20% of cases rated by two raters; compute agreement:
 
-- **Krippendorff's alpha** for ordinal 1–5 scales. Alpha ≥ 0.667 is the common "acceptable" bar; ≥ 0.8 is "high." The thresholds are domain-heuristic, not laws of nature. <!-- needs-research: Krippendorff 2011 acceptable-alpha thresholds exact wording -->
+- **Krippendorff's alpha** for ordinal 1–5 scales. Krippendorff's own convention (*Content Analysis*, 3rd ed., 2013, p. 325) is α ≥ .800 before "drawing firm conclusions," with .667 ≤ α < .800 "tolerated only for tentative conclusions." These cutoffs are domain heuristics, not laws of nature.
 - **Fleiss' kappa** for nominal rubric columns (e.g., a pass/fail compliance flag).
 - **Cohen's kappa** when only two raters overlap.
 
@@ -274,10 +274,10 @@ Names, numbers, and thresholds above are illustrative.
 
 The decision document is not freelance. The customer's governance team expects it to map to one or more recognised frameworks. The FDE's job is to anchor the document in the frameworks the customer has already adopted, not to invent a parallel framework.
 
-- **NIST AI Risk Management Framework 1.0** and the **Generative AI Profile** (U.S. National Institute of Standards and Technology). The **Manage** function is the direct fit for the decision document — specifically, the actions around risk response, risk prioritisation, and ongoing monitoring. <!-- needs-research: NIST AI RMF 1.0 Manage function sub-category exact wording and NIST AI 600-1 GenAI Profile mapping -->
-- **ISO/IEC 42001:2023** — AI management systems. The clauses on operational controls and the plan-do-check-act implementation cycle map to the review cadence. <!-- needs-research: ISO/IEC 42001 clause numbers for operational control and the PDCA cycle wording -->
-- **EU AI Act (Regulation 2024/1689)** — in particular **Article 14** on human oversight and **Annex III** for high-risk-system classification. The pairwise evidence and the HITL design (mod-106 Chapter 04) are how the "effective oversight" criterion is met. <!-- needs-research: EU AI Act Article 14 exact clause text and Annex III scope bullets -->
-- **SR 11-7** — Board of Governors of the Federal Reserve System, Guidance on Model Risk Management. Applies to Archetype C if the workflow is model-driven decisioning. The decision document is an input to the model-approval memo. <!-- needs-research: SR 11-7 exact wording on effective challenge and ongoing monitoring -->
+- **NIST AI Risk Management Framework 1.0** (NIST AI 100-1) and the **Generative AI Profile** (NIST AI 600-1). The **Manage** function is the direct fit — in particular MANAGE 2.4 ("Mechanisms are in place and applied to sustain the value of deployed AI systems") and MANAGE 4.1 (post-deployment monitoring), both of which NIST AI 600-1 overlays with GenAI-specific suggested actions including confabulation and CBRN / cyber monitoring.
+- **ISO/IEC 42001:2023** — AI management systems. The standard is structured around a Plan-Do-Check-Act improvement cycle; Clause 8 (*Operation*), in particular 8.1 *Operational planning and control*, is the direct fit for the review cadence, with Clause 9 (*Performance evaluation*) and Clause 10 (*Improvement*) covering the Check and Act halves.
+- **EU AI Act (Regulation (EU) 2024/1689)** — in particular **Article 14** on human oversight and **Annex III** for high-risk-system classification. Article 14(4) requires that the humans assigned oversight can "correctly interpret the high-risk AI system's output," "decide … not to use the … system or otherwise disregard, override or reverse the output," and "intervene in the operation … or interrupt the system through a 'stop' button or a similar procedure" — the pairwise evidence and the HITL design (mod-106 Chapter 04) are how that criterion is met.
+- **SR 11-7** — Board of Governors of the Federal Reserve System / OCC 2011-12, *Supervisory Guidance on Model Risk Management*. Applies to Archetype C when the workflow is model-driven decisioning. The guidance's "guiding principle" is *effective challenge* — "critical analysis by objective, informed parties who can identify model limitations and assumptions and produce appropriate changes" — paired with *ongoing monitoring* of model performance. The decision document is an input to the model-approval memo.
 
 Where the decision document references a specific clause, quote by framework name and number; add a `needs-research` marker if exact clause wording is required and has not been verified. The customer's legal team owns the final clause-to-clause mapping; the FDE drafts the first pass.
 

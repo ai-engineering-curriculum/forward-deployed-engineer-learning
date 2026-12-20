@@ -129,8 +129,7 @@ Evidence:
 
 - **BYOK (Bring Your Own Key).** The customer generates or supplies the key material; the key lives in the vendor's KMS or the cloud provider's KMS; the customer can rotate.
 - **CMK (Customer-Managed Keys).** The customer's own KMS owns the key; the vendor's compute accesses it via a cross-account grant or key-use permission. Revocation is immediate.
-- **HYOK (Hold Your Own Key) / confidential computing.** The key never leaves the customer's HSM / trusted execution environment; decryption happens inside confidential computing hardware (Intel SGX, AMD SEV, AWS Nitro Enclaves). Rare but required for the most sensitive deployments.
-<!-- needs-research: confirm the current commercial availability of confidential-computing options across Bedrock, Azure OpenAI, and Vertex AI (Nitro Enclaves, Azure Confidential Computing, Google Confidential VMs) before publishing — these services are expanding -->
+- **HYOK (Hold Your Own Key) / confidential computing.** The key never leaves the customer's HSM / trusted execution environment; decryption happens inside confidential computing hardware (Intel SGX / TDX, AMD SEV-SNP, AWS Nitro Enclaves, Azure confidential VMs / GPUs, Google Confidential VMs). Availability for managed inference services is still uneven — confirm against each provider's current offering list before committing a clause.
 
 **The architectural lever.** Every data-at-rest surface the DFD names has to carry a key policy:
 
@@ -188,7 +187,8 @@ Evidence:
 - Azure OpenAI: no training on customer data.
 - AWS Bedrock: no training on customer data.
 - Google Vertex AI: no training of foundation models on customer data; customer-tuned models are the customer's.
-<!-- needs-research: verify current training-opt-out language for each provider's current enterprise agreement before publishing; the specific wording changes with each contract revision -->
+
+Each of these is the provider's standing commercial position in the current enterprise terms; the exact clause wording shifts contract-to-contract, so the FDE pulls the current DPA / enterprise-agreement text and attaches the specific clause reference to the attestation list rather than paraphrasing from a policy page.
 
 **The architectural lever.** This is almost entirely contractual, with one architectural sub-lever: for providers that log for abuse monitoring (Azure OpenAI's 30-day default), the abuse-monitoring waiver must be in effect — otherwise the logs are a retention surface even without training.
 
@@ -208,10 +208,8 @@ Evidence:
 **The regime-driven windows to know.**
 
 - **HIPAA (Archetype A).** Policies and procedures retained 6 years from creation or last effective date (45 CFR 164.316(b)(2)). Audit-log retention is set by the covered entity's policy; 6 years is a common HIPAA default; audit-trail of PHI access is Security Rule-required.
-- **FedRAMP (Archetype B).** NIST 800-53 AU-11 record retention — often 3 months in log store, long-term archive to agency SIEM. Varies by agency.
-<!-- needs-research: confirm NIST 800-53 Rev 5 AU-11 default values and typical FedRAMP implementation before publishing -->
-- **GDPR / DORA (Archetype C).** No specific retention floor; "necessary for stated purpose" governs. DORA ICT-related incident records are retained per the regulated entity's incident-management policy; DORA has specific major-incident retention for supervisory reporting.
-<!-- needs-research: confirm DORA incident-record retention under RTS for incident reporting before publishing -->
+- **FedRAMP (Archetype B).** NIST SP 800-53 Rev 5 AU-11 requires audit-record retention for an organization-defined time period; Rev 5 does not assign a specific value, and FedRAMP's Rev 5 baselines likewise leave AU-11's period to the SSP (prior Rev 4 FedRAMP baselines set 90 days online at Moderate and one year at High). OMB M-21-31 directs federal agencies toward 12 months of active storage plus 18 months of cold storage, so the common pattern is a short online window with long-term archive to the agency SIEM — the exact numbers vary by agency.
+- **GDPR / DORA (Archetype C).** No specific GDPR retention floor; "necessary for stated purpose" governs. Under the DORA logging RTS (Commission Delegated Regulation (EU) 2024/1774, Article 12), the regulated entity defines the retention period for ICT-incident logs and records based on its ICT-risk assessment and the criticality of the systems involved, and must protect those logs against tampering, deletion and unauthorised access.
 
 **The architectural lever.** Audit stream to the customer's SIEM, retention at the SIEM, with a tamper-evident posture at the customer boundary.
 
@@ -257,7 +255,8 @@ Pulling the six levers into a DPA skeleton the FDE can walk a customer's legal t
 12. **Cross-border transfer.** GDPR SCCs module 2/3; UK IDTA; EU-US DPF where applicable; transfer-impact-assessment (TIA) obligation.
 13. **Confidential computing / BYOK / special arrangements.** Optional annexes for the deployments that require them.
 14. **Change management.** How changes to this DPA are proposed, reviewed, signed.
-<!-- needs-research: cross-check the GDPR Article 28(3) mandatory DPA contents, the HIPAA 164.504(e) BAA requirements, and the latest EU-US Data Privacy Framework status before publishing -->
+
+Section 2 picks up the eight mandatory processor terms of GDPR Article 28(3) (instructions, confidentiality, security, sub-processors, rights-request assistance, security / breach assistance, deletion or return, audits) and the BAA-required elements of HIPAA 45 CFR 164.504(e) (permitted uses and disclosures, safeguards, sub-contractor flow-down, breach reporting, access / amendment / accounting support, return or destruction, termination for material breach). Section 12 relies on the EU-US Data Privacy Framework only where the recipient is a current DPF-certified US entity and the framework remains in force — because the adequacy decision is under active legal challenge in the CJEU and before the EU institutions, every EU-to-US flow should also have SCCs and a TIA on file as a fallback.
 
 The FDE does not write the DPA alone. The FDE walks the vendor's legal team and the customer's legal team through each clause's engineering backing; the legal teams draft the contract language.
 

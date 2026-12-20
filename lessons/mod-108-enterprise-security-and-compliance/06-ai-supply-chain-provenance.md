@@ -94,7 +94,7 @@ A CycloneDX ML-BOM fragment (JSON, abbreviated):
 }
 ```
 
-<!-- needs-research: confirm current CycloneDX ML-BOM spec version (1.5 vs 1.6) and the machine-learning-model field names before publishing — the spec continues to evolve -->
+The `machine-learning-model` component type and the `modelCard` block (with `modelParameters`, `quantitativeAnalysis`, and `considerations`) above are the CycloneDX 1.6 shape; the project's current release line is 1.7, which keeps the same ML-BOM components and extends the `considerations` block. Pin to whatever spec version the customer's SBOM-ingest pipeline currently consumes and regenerate as that pipeline moves.
 
 **5. SLSA / Sigstore attestations.** Software supply-chain attestations for the pilot's deployment artefacts.
 
@@ -133,7 +133,7 @@ A SLSA Provenance v1 attestation payload (abbreviated):
 }
 ```
 
-<!-- needs-research: confirm SLSA v1.0 provenance predicate structure and the current in-toto Statement/v1 against https://slsa.dev before publishing -->
+The payload is an in-toto Statement (`_type: https://in-toto.io/Statement/v1`) carrying a SLSA v1.0 provenance predicate (`predicateType: https://slsa.dev/provenance/v1`), with the predicate's two canonical sub-objects — `buildDefinition` (buildType, externalParameters, internalParameters, resolvedDependencies) and `runDetails` (builder, metadata, byproducts) — per [slsa.dev/spec/v1.0/provenance](https://slsa.dev/spec/v1.0/provenance).
 
 **6. Model-scan reports.** Weight files and model repositories are themselves code; some formats (pickle in PyTorch, pre-2024 Hugging Face uploads) execute on load. Static scanning catches hostile weights.
 
@@ -320,11 +320,9 @@ Three cards. One ML-BOM. One SLSA attestation. One Sigstore signature. One Model
 
 **Archetype A — US healthcare payer.** Six artefacts: Claude Sonnet model card with deployment slice; payer-support-pilot system card; policy-corpus + gold-set dataset cards; CycloneDX ML-BOM; Sigstore-signed container image + SLSA L2 attestation; ModelScan pass on bge-m3 embedding weights. All versioned; all in the Chapter 02 evidence packet.
 
-**Archetype B — US federal agency.** The ML-BOM and SLSA posture are required in the ATO body of evidence. Open-weights models (self-hosted Llama 3 / Qwen 3 variants under agency approval) require ModelScan + picklescan + safetensors-only policy enforced at the deploy gate. Weight provenance must include the hash of the file transferred into GovCloud and the evidence of the transfer being authorised. Dataset card for the policy corpus must cover classification labels (FOUO, CUI).
-<!-- needs-research: confirm whether specific agency ATO bodies of evidence formally require ML-BOM / SLSA; adoption is growing but still agency-dependent -->
+**Archetype B — US federal agency.** Signed SBOMs (CycloneDX or SPDX) per release and SLSA-aligned build provenance are now part of the FedRAMP posture under the 2026 Consolidated Rules, so they land in the ATO body of evidence; whether the ML-BOM specifically is called out is still agency-by-agency, with the clear direction of travel being to require it. Open-weights models (self-hosted Llama 3 / Qwen 3 variants under agency approval) require ModelScan + picklescan + safetensors-only policy enforced at the deploy gate. Weight provenance must include the hash of the file transferred into GovCloud and the evidence of the transfer being authorised. Dataset card for the policy corpus must cover classification labels (FOUO, CUI).
 
-**Archetype C — EU retail bank.** EU AI Act Article 11 + Annex IV technical documentation is composed from the model card + system card + dataset card + ML-BOM + evaluation evidence. SR 11-7 validation memo is built on the same artefacts. Sigstore attestations are required under the bank's own supply-chain policy as part of the DORA ICT-third-party register entry.
-<!-- needs-research: confirm Annex IV technical-documentation section headings and whether any map directly to ML-BOM / SLSA before publishing -->
+**Archetype C — EU retail bank.** EU AI Act Article 11 + Annex IV technical documentation is composed from the model card + system card + dataset card + ML-BOM + evaluation evidence — the nine Annex IV sections (general description; detailed description of elements and development process; monitoring, functioning and control; appropriateness of performance metrics; risk-management system; lifecycle changes; applied harmonised standards; EU declaration of conformity; post-market monitoring system) do not literally name ML-BOM or SLSA, but each of these artefacts is an input the compiler of the Annex IV file draws from (notably the development-process section for ML-BOM / SLSA and the monitoring section for the evaluation evidence). SR 11-7 validation memo is built on the same artefacts. Sigstore attestations are required under the bank's own supply-chain policy as part of the DORA ICT-third-party register entry.
 
 ## Anti-patterns
 
